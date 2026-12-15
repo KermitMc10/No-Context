@@ -8,7 +8,9 @@ const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 const PORT = Number(process.env.PORT) || 3000;
-app.use(express.static(path.join(__dirname, 'public')));
+const publicDir = path.join(__dirname, 'public');
+app.get('/', (_req, res) => res.sendFile(path.join(publicDir, 'index.html')));
+app.use(express.static(publicDir));
 app.get('/health', (_req, res) => res.json({ ok: true, rooms: rooms.size }));
 
 const rooms = new Map();
